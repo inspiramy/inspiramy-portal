@@ -12,3 +12,10 @@
 
 /* V2.6: agenda y alta de citas comparten un calendario */
 .agendaAddCita{display:block;width:100%;margin:12px 0 16px}
+
+/* Inspiramy V2.9: navegación por pasos en Nueva cita */
+#modal [hidden]{display:none!important}
+.apptWizardTop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.apptWizardTop strong{color:#a91761;font-size:1.03rem}
+.apptChosenSummary{background:#fce7f1;color:#a91761;border-radius:12px;padding:13px;margin:12px 0 20px;font-weight:700}
+#apptStepSchedule .muted{margin:0 0 14px}

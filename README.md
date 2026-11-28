@@ -88,3 +88,7 @@ Calendario mensual interactivo con contador de citas por día, navegación entre
 - Acceso a WhatsApp visible cuando la clienta tiene teléfono.
 - Detalles secundarios desplegables con anticipo, precio, observaciones, editar y exportar al calendario.
 - Se reutiliza la lógica existente de cobro y saldo; no cambia el almacenamiento local ni la base de datos.
+
+
+## V2.9 — Citas por pasos
+En Agenda, tocar un día abre directamente los horarios. Seleccionar un horario abre el formulario de clienta, servicios y anticipo. «← Horarios» regresa a los horarios conservando lo capturado; «← Calendario» cierra la selección y vuelve a Agenda. Los horarios ocupados requieren confirmación, sin prohibir la doble reserva. La edición de citas mantiene su formulario completo. La app sigue guardando datos de prueba localmente.
