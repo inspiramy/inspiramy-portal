@@ -1,4 +1,4 @@
-# Inspiramy Beauty Salón V1.4 — Citas y registro
+# Inspiramy Beauty Salón V1.5 — Citas y registro
 
 ## Funciones visibles
 - Inicio, Agenda, Clientas, Registro de bienvenida (en Más).
@@ -14,3 +14,10 @@ Esta versión sigue usando localStorage en cada navegador. No sincroniza celular
 
 ## Despliegue
 Subir los archivos extraídos a la raíz del repositorio conectado con Render.
+
+## Ajustes V1.5
+- Confirmado guardado de citas y clientas con localStorage.
+- El campo de búsqueda de Nueva cita rellena el nombre o teléfono de clienta nueva para evitar volver a escribirlo.
+- En Más se muestra el número de registros locales y se permite descargar un respaldo JSON de pruebas (no incluye restauración).
+- Fecha local calculada sin depender de formato regional.
+- Esta versión NO habilita sincronización, seguridad de datos personales ni uso real del formulario de privacidad.
