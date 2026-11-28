@@ -1,9 +1,9 @@
-# Inspiramy Beauty Salón — Portal V1.1 Branding oficial
+# Inspiramy Beauty Salón — V1.2
 
-Actualización visual basada en el logotipo oficial: rosa intenso, dorado y blanco. Responsive para computadora y celular.
+Actualización visual basada en la referencia móvil aprobada. Conserva los módulos y el almacenamiento local de V1.1.
 
-## GitHub y Render
-Sube todos los archivos de esta carpeta a la raíz del repositorio existente. Render (Static Site) publica automáticamente los cambios. Si usas Blueprint, `render.yaml` está incluido.
+## Publicación
+Sube estos archivos a la raíz del repositorio de GitHub conectado a Render. Render desplegará el sitio estático con `render.yaml`.
 
-## Alcance
-Se conservan las funciones iniciales de V1.0 (agenda, clientas, cobros básicos). Los registros permanecen en `localStorage` del navegador, NO en una base de datos compartida. No usar para datos reales de clientas todavía. WhatsApp y notificaciones push aún no están conectados.
+## Importante
+Este prototipo guarda los datos en el navegador local, no en una base de datos central. No usar datos reales de clientas hasta implementar autenticación, base de datos y protección de información. WhatsApp y notificaciones push aún no están integrados.
