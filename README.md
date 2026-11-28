@@ -35,3 +35,9 @@ Calendario mensual interactivo con contador de citas por día, navegación entre
 - En edición se excluye la propia cita del conteo de ocupación.
 - Al cambiar la fecha se limpia la hora seleccionada para evitar errores.
 - Los datos siguen siendo locales: usar solamente datos ficticios durante pruebas.
+
+## V1.9 Corrección de validación de clienta
+- Se conserva el WhatsApp introducido al cambiar el nombre.
+- La validación indica si falta nombre o teléfono.
+- Se respeta la visibilidad de los campos condicionales.
+- Se mantienen agenda, horarios y almacenamiento local para pruebas.
