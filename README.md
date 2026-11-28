@@ -80,3 +80,11 @@ Calendario mensual interactivo con contador de citas por día, navegación entre
 - Al seleccionar un día, se ven sus citas y el botón + Agendar cita.
 - El formulario usa la fecha elegida y muestra horarios, sin segundo calendario mensual.
 - Se conservan edición, citas simultáneas con confirmación, servicios, anticipos y registro de bienvenida.
+
+
+## V2.7 — Atención rápida
+- Tarjetas compactas en Inicio y Agenda: hora, clienta, servicio y saldo pendiente.
+- Acción principal contextual: Llegó la clienta o Finalizar y cobrar, según el estado.
+- Acceso a WhatsApp visible cuando la clienta tiene teléfono.
+- Detalles secundarios desplegables con anticipo, precio, observaciones, editar y exportar al calendario.
+- Se reutiliza la lógica existente de cobro y saldo; no cambia el almacenamiento local ni la base de datos.
