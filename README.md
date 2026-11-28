@@ -64,3 +64,11 @@ Calendario mensual interactivo con contador de citas por día, navegación entre
 - El cierre guarda `finalPayment`, `completedAt`, `notes` y estado `completada`; se refleja en el expediente.
 - Los datos continúan en localStorage para pruebas. No usar información personal real sin backend y controles de acceso.
 - Los eventos del calendario Apple no se sincronizan al modificar/cancelar una cita.
+
+
+## V2.4 – Registro de bienvenida compacto
+- Cumpleaños: únicamente día y mes, almacenado como `MM-DD`. Compatible al visualizar fechas anteriores `AAAA-MM-DD`.
+- Servicios de interés: selección múltiple mediante botones compactos; mantiene los 16 servicios.
+- Se conserva el consentimiento de privacidad y el consentimiento promocional independiente.
+- Sin cambios en agenda, citas, cobros ni en el formato de los demás datos.
+- Aviso: antes de utilizar con clientas reales, publicar el aviso de privacidad definitivo y usar almacenamiento seguro.

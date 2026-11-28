@@ -59,3 +59,17 @@ body{background:#fff9fc}
 
 /* V2.0: inicio con agenda futura completa */
 .homeNextSubtitle{color:#806d76;font-size:13px;margin:0 0 13px}.homeNextList{display:grid;gap:11px}.homeNextCard{background:#fff;border:1px solid #f2e0e9;border-radius:16px;padding:15px;box-shadow:0 4px 15px #70214409}.homeNextTop{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#cf0b72;font-size:13px}.homeNextName{font-weight:750;font-size:16px;color:#321521;margin:9px 0 5px}.homeNextDetail{font-size:13px;color:#68555f;margin:3px 0;overflow-wrap:anywhere}.homeNextMoney{font-size:12px;color:#73535f;margin-top:9px;padding-top:9px;border-top:1px solid #f6e9ee;line-height:1.6}.homeNextActions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:9px}.homeWhatsApp{font-size:13px;color:#16804a;font-weight:700;text-decoration:none}.homeStats .statLabel{line-height:1.25}.homeStats .statValue{overflow-wrap:anywhere}@media(max-width:420px){.homeStats .stat{gap:7px;padding:12px 8px}.homeStats .statValue{font-size:24px}.homeStats .statLabel{font-size:12px}}
+
+/* V2.4: registro de bienvenida compacto */
+.birthdayTitle{font-size:14px;font-weight:650;color:#76616d;margin:4px 0 8px}
+.birthdayRow{display:grid;grid-template-columns:1fr 1.5fr;gap:12px;margin-bottom:5px}
+.birthdayRow .field{min-width:0;margin:0 0 12px}
+.birthdayRow select{width:100%;min-width:0}
+.interestChips{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 23px}
+.interestChip{position:relative;display:inline-flex;cursor:pointer;max-width:100%}
+.interestChip input{position:absolute;opacity:0;width:1px;height:1px}
+.interestChip span{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:9px 13px;border:1px solid #dfb3c8;border-radius:999px;background:#fff;color:#67233f;font-size:13px;font-weight:600;line-height:1.2;text-align:center;transition:background .15s,color .15s}
+.interestChip input:checked+span{background:#d80b72;border-color:#d80b72;color:#fff}
+.interestChip input:checked+span::before{content:'✓';font-weight:800;margin-right:6px}
+.interestChip input:focus-visible+span{outline:3px solid #e9a1c8;outline-offset:2px}
+@media(max-width:520px){.interestChips{gap:8px}.interestChip span{font-size:12px;padding:9px 11px}.welcomeSheet h2{margin-top:16px}}
