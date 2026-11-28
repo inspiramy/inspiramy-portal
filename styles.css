@@ -19,3 +19,12 @@
 .apptWizardTop strong{color:#a91761;font-size:1.03rem}
 .apptChosenSummary{background:#fce7f1;color:#a91761;border-radius:12px;padding:13px;margin:12px 0 20px;font-weight:700}
 #apptStepSchedule .muted{margin:0 0 14px}
+
+/* V3.0: botones y estados de recepción */
+.visitArrived,.visitFinish{background:#db1479!important;color:#fff!important;border:1px solid #db1479!important;border-radius:11px!important;padding:12px 14px!important;font-size:13px!important;min-height:44px;flex:1 1 145px;text-align:center}
+.visitArrived:hover,.visitFinish:hover{background:#b90e63!important}
+.homeWhatsApp,.homeCall{display:inline-flex!important;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:10px 12px;border-radius:11px;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
+.homeWhatsApp{background:#eaf8ef!important;color:#16824b!important;border:1px solid #ccebd8!important}
+.homeCall{background:#eaf0ff;color:#2459b5;border:1px solid #d7e2fa}
+.status.llego{background:#e8f7ed;color:#1b7946}.status.completada{background:#e8f7ed;color:#1b7946}
+@media(max-width:430px){.quickActions{gap:7px}.visitArrived,.visitFinish{flex:1 1 100%;width:100%}.homeWhatsApp,.homeCall{flex:1 1 0;min-width:0}}

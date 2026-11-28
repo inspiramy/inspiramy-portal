@@ -92,3 +92,13 @@ Calendario mensual interactivo con contador de citas por día, navegación entre
 
 ## V2.9 — Citas por pasos
 En Agenda, tocar un día abre directamente los horarios. Seleccionar un horario abre el formulario de clienta, servicios y anticipo. «← Horarios» regresa a los horarios conservando lo capturado; «← Calendario» cierra la selección y vuelve a Agenda. Los horarios ocupados requieren confirmación, sin prohibir la doble reserva. La edición de citas mantiene su formulario completo. La app sigue guardando datos de prueba localmente.
+
+
+## V3.0 — Recepción y contacto
+- Botones principales rosa intenso con texto blanco.
+- Botón Llamar (`tel:`) junto a WhatsApp en tarjetas de Inicio y Agenda.
+- Estados visibles: Pendiente, En atención y Finalizada.
+- Clienta nueva: el botón Llegó abre directamente el registro de bienvenida; solo al completarlo se marca En atención.
+- Clienta ya registrada: Llegó marca En atención directamente.
+- Se conserva el flujo de citas V2.9 y el cobro existente.
+- No incluye todavía Supabase, notificaciones ni nuevos módulos de lluvia de ideas.
