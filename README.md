@@ -21,3 +21,7 @@ Subir los archivos extraídos a la raíz del repositorio conectado con Render.
 - En Más se muestra el número de registros locales y se permite descargar un respaldo JSON de pruebas (no incluye restauración).
 - Fecha local calculada sin depender de formato regional.
 - Esta versión NO habilita sincronización, seguridad de datos personales ni uso real del formulario de privacidad.
+
+
+## V1.7 — Agenda mensual
+Calendario mensual interactivo con contador de citas por día, navegación entre meses, botón Hoy y lista de citas por fecha. Utiliza las citas almacenadas localmente y no cambia su formato ni los datos guardados.
