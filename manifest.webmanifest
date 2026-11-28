@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Inspiramy Beauty Salón",
+  "short_name": "Inspiramy",
+  "description": "Agenda y administración de Inspiramy Beauty Salón",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff9fa",
+  "theme_color": "#d91d78",
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
