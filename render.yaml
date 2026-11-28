@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: inspiramy-portal
+    runtime: static
+    buildCommand: echo "Sitio estático listo"
+    staticPublishPath: .
+    autoDeployTrigger: commit
