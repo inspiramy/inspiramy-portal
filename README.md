@@ -56,3 +56,11 @@ Calendario mensual interactivo con contador de citas por día, navegación entre
 - Agrupación visual en «Citas de hoy» y «Próximas fechas», ordenadas cronológicamente.
 - La tarjeta «Próximas citas» cuenta estas citas visibles.
 - No se cambia la estructura de datos ni el guardado local.
+
+
+## V2.3 – Recepción y finalización de citas
+- Botón **Llegó la clienta** en Inicio y Agenda. Si el registro de bienvenida está pendiente, ofrece abrirlo para la tablet.
+- Botón **Finalizar y cobrar** tras registrar llegada; el pago sugerido es el saldo pendiente, editable entre 0 y el saldo. Observaciones opcionales.
+- El cierre guarda `finalPayment`, `completedAt`, `notes` y estado `completada`; se refleja en el expediente.
+- Los datos continúan en localStorage para pruebas. No usar información personal real sin backend y controles de acceso.
+- Los eventos del calendario Apple no se sincronizan al modificar/cancelar una cita.
