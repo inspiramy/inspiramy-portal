@@ -1,3 +1,5 @@
+Inspiramy V3.1 — Agenda de consulta. Agenda no crea citas: calendario, horarios, búsqueda por nombre/teléfono, detalle, editar y cancelar con confirmación. Nueva cita se abre desde Inicio. Datos siguen en localStorage; no hay sincronización.
+
 # Inspiramy Beauty Salón V1.5 — Citas y registro
 
 ## Funciones visibles

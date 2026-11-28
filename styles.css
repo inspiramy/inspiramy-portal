@@ -28,3 +28,6 @@
 .homeCall{background:#eaf0ff;color:#2459b5;border:1px solid #d7e2fa}
 .status.llego{background:#e8f7ed;color:#1b7946}.status.completada{background:#e8f7ed;color:#1b7946}
 @media(max-width:430px){.quickActions{gap:7px}.visitArrived,.visitFinish{flex:1 1 100%;width:100%}.homeWhatsApp,.homeCall{flex:1 1 0;min-width:0}}
+
+/* V3.1: agenda de consulta */
+.agendaHourList{display:grid;gap:8px;margin-top:14px}.agendaHour{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f1e4e9}.agendaHourTime{font-weight:700;color:#a52566;min-width:48px;padding-top:12px}.agendaHourEntries{flex:1;display:grid;gap:6px;min-width:0}.agendaResult{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;padding:12px 14px;border:1px solid #eadbe2;border-radius:12px;background:#fff;color:#32252b;cursor:pointer;font:inherit}.agendaResult.occupied{background:#fff0f7;border-color:#f3c5dc}.agendaResult small{color:#796973;font-size:12px}.agendaFree{display:block;padding:12px;color:#a89ca3;font-size:13px}.agendaDetail{display:grid;gap:12px}.agendaDetail h2{margin:0}.agendaDetailActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.agendaCancelled{margin-top:16px}.agendaCancelled summary{color:#a52566;font-weight:600;cursor:pointer}#agendaSearchResults:not(:empty){margin-bottom:20px}#agendaSearch{width:100%}
