@@ -9,3 +9,6 @@
 .apptCalendarMonth{border:1px solid #f2d8e5;border-radius:16px;padding:12px;margin:12px 0;background:#fff}
 .apptCalendarMonth .calGrid{gap:3px}
 .apptCalendarMonth .calDay{min-height:38px}
+
+/* V2.6: agenda y alta de citas comparten un calendario */
+.agendaAddCita{display:block;width:100%;margin:12px 0 16px}

@@ -72,3 +72,11 @@ Calendario mensual interactivo con contador de citas por día, navegación entre
 - Se conserva el consentimiento de privacidad y el consentimiento promocional independiente.
 - Sin cambios en agenda, citas, cobros ni en el formato de los demás datos.
 - Aviso: antes de utilizar con clientas reales, publicar el aviso de privacidad definitivo y usar almacenamiento seguro.
+
+
+## V2.6 - Agenda unificada
+- Agenda es el calendario mensual único para nuevas citas.
+- El botón Nueva cita de Inicio abre Agenda para elegir día.
+- Al seleccionar un día, se ven sus citas y el botón + Agendar cita.
+- El formulario usa la fecha elegida y muestra horarios, sin segundo calendario mensual.
+- Se conservan edición, citas simultáneas con confirmación, servicios, anticipos y registro de bienvenida.
