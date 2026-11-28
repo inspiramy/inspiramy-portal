@@ -25,3 +25,13 @@ Subir los archivos extraídos a la raíz del repositorio conectado con Render.
 
 ## V1.7 — Agenda mensual
 Calendario mensual interactivo con contador de citas por día, navegación entre meses, botón Hoy y lista de citas por fecha. Utiliza las citas almacenadas localmente y no cambia su formato ni los datos guardados.
+
+
+## V1.8 – disponibilidad de horas al registrar citas
+- Selección visual de horarios de 08:00 a 18:00, cada 30 minutos.
+- La fecha elegida consulta citas guardadas en localStorage de este navegador.
+- Horarios con citas se marcan con contador; siguen siendo seleccionables con advertencia.
+- No se calcula duración ni se bloquean automáticamente las horas posteriores.
+- En edición se excluye la propia cita del conteo de ocupación.
+- Al cambiar la fecha se limpia la hora seleccionada para evitar errores.
+- Los datos siguen siendo locales: usar solamente datos ficticios durante pruebas.
