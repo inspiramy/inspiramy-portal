@@ -41,3 +41,12 @@ Calendario mensual interactivo con contador de citas por día, navegación entre
 - La validación indica si falta nombre o teléfono.
 - Se respeta la visibilidad de los campos condicionales.
 - Se mantienen agenda, horarios y almacenamiento local para pruebas.
+
+## V2.1 — Calendario del iPhone
+- Botón **Calendario iPhone** en cada cita del Inicio y la Agenda (salvo canceladas).
+- Al guardar una cita se ofrece exportarla a `.ics` (opcional).
+- Evento de 30 minutos y recordatorio `VALARM` 60 minutos antes.
+- Horas locales flotantes: abre el archivo en el iPhone configurado en la zona horaria del salón (America/Tijuana). Si se importa en otra zona horaria, revisa la hora.
+- El archivo se importa manualmente en el calendario; el iPhone puede mostrar opciones distintas según iOS/navegador. La descarga no garantiza la importación.
+- Editar/cancelar una cita en el portal NO actualiza ni elimina eventos ya importados.
+- Los datos del portal siguen siendo locales al navegador; utilizar datos ficticios para pruebas.
