@@ -50,3 +50,9 @@ Calendario mensual interactivo con contador de citas por día, navegación entre
 - El archivo se importa manualmente en el calendario; el iPhone puede mostrar opciones distintas según iOS/navegador. La descarga no garantiza la importación.
 - Editar/cancelar una cita en el portal NO actualiza ni elimina eventos ya importados.
 - Los datos del portal siguen siendo locales al navegador; utilizar datos ficticios para pruebas.
+
+## Ajuste V2.2 — Inicio
+- La lista de Inicio muestra todas las citas no canceladas ni completadas del día actual, incluso si su hora ya pasó, y después las citas de días posteriores.
+- Agrupación visual en «Citas de hoy» y «Próximas fechas», ordenadas cronológicamente.
+- La tarjeta «Próximas citas» cuenta estas citas visibles.
+- No se cambia la estructura de datos ni el guardado local.
