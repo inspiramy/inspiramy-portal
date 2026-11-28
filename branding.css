@@ -56,3 +56,6 @@ body{background:#fff9fc}
 
 /* V1.9: respetar campos condicionales y selección de clienta */
 #apptNewClient[hidden], #apptNameWrap[hidden], #apptPhoneWrap[hidden], #apptSelected[hidden] {display:none !important;}
+
+/* V2.0: inicio con agenda futura completa */
+.homeNextSubtitle{color:#806d76;font-size:13px;margin:0 0 13px}.homeNextList{display:grid;gap:11px}.homeNextCard{background:#fff;border:1px solid #f2e0e9;border-radius:16px;padding:15px;box-shadow:0 4px 15px #70214409}.homeNextTop{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#cf0b72;font-size:13px}.homeNextName{font-weight:750;font-size:16px;color:#321521;margin:9px 0 5px}.homeNextDetail{font-size:13px;color:#68555f;margin:3px 0;overflow-wrap:anywhere}.homeNextMoney{font-size:12px;color:#73535f;margin-top:9px;padding-top:9px;border-top:1px solid #f6e9ee;line-height:1.6}.homeNextActions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:9px}.homeWhatsApp{font-size:13px;color:#16804a;font-weight:700;text-decoration:none}.homeStats .statLabel{line-height:1.25}.homeStats .statValue{overflow-wrap:anywhere}@media(max-width:420px){.homeStats .stat{gap:7px;padding:12px 8px}.homeStats .statValue{font-size:24px}.homeStats .statLabel{font-size:12px}}
