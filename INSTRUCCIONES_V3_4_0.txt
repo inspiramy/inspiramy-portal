@@ -1,0 +1,15 @@
+INSPIRAMY V3.4.0 — ETAPA DE INSTALACIÓN Y PRUEBA
+
+1) GitHub: subir archivos de la raíz (no hace falta publicar la carpeta supabase en Render).
+2) Supabase Edge Functions: reemplazar index.ts de enviar-notificaciones por el del ZIP y desplegar.
+3) Supabase: crear función resumen-y-recordatorios con el index.ts del ZIP y desplegar.
+   La función programada usa el encabezado privado x-inspiramy-cron y debe permitir invocación sin JWT de usuario (desactivar Verify JWT solo para ESTA función). La clave secreta privada sigue siendo obligatoria.
+4) Supabase Edge Functions Secrets: crear INSPIRAMY_CRON_SECRET con valor aleatorio largo, no compartirlo.
+5) Supabase Vault: guardar un secreto inspiramy_cron_secret con el MISMO valor.
+6) SQL Editor: ejecutar la primera sección del archivo CONFIGURAR_SUPABASE_V3_4_0.sql.
+7) Activar pg_cron y pg_net en Supabase; ejecutar la sección comentada de programación, quitando /* y */.
+8) Comprobar Edge Functions Logs al minuto siguiente.
+
+ATENCIÓN: No está desplegado ni probado contra tu base real. Verificar roles de usuarios y cron antes de uso diario.
+Los avisos de nuevas citas salen del navegador después de guardar la cita. El cron envía el resumen a las 8 y el recordatorio 1 hora antes.
+Si se programa una cita a las 00:30, el recordatorio del día anterior no se cubre en esta versión (el horario del salón es 08:00–18:00).

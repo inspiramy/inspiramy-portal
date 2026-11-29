@@ -43,6 +43,13 @@ async function write(clients,appointments){
     else for(const p of prev)await api('pagos','DELETE',null,'?id=eq.'+p.id);
    }
    if(a.status==='completada'&&a.clientId){const hist=await api('historial_servicios','GET',null,'?select=id&cita_id=eq.'+encodeURIComponent(a.id));if(!hist.length){await api('historial_servicios','POST',services.map(s=>({clienta_id:a.clientId,cita_id:a.id,nombre_servicio:s.nombre_servicio,precio:s.precio,detalles_trabajo:a.notes||null,fecha_servicio:a.completedAt||new Date().toISOString()})));}}
+   if(!oldA.has(a.id) && a.status!=='cancelada') {
+    // El aviso es complementario; nunca impide guardar una cita.
+    try {
+     const push=await fetch('https://ydvvrokecjthnzbsauki.supabase.co/functions/v1/enviar-notificaciones',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+token(),'Content-Type':'application/json'},body:JSON.stringify({accion:'nueva_cita',cita_id:a.id})});
+     if(!push.ok) console.warn('Aviso nueva cita pendiente',push.status);
+    }catch(e){console.warn('No se pudo notificar nueva cita',e);}
+   }
   }
   snapshot={clients,appointments};
   document.dispatchEvent(new CustomEvent('inspiramy-cloud-saved'));
