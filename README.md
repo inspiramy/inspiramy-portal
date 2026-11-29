@@ -1,14 +1,21 @@
-# Inspiramy V3.2 — Etapa 1: Inicio de sesión Supabase
+# Inspiramy V3.2 Etapa 2 — Integración Supabase (versión de prueba)
 
-Esta entrega incorpora pantalla de acceso mediante Supabase Auth y verifica que el usuario autenticado esté activo en `public.usuarios`. No se requiere SQL adicional para la cuenta de administrador que ya se creó.
+Se parte de la V3.2 Etapa 1. Se conserva el diseño, login y funciones existentes.
 
-**IMPORTANTE: Esta etapa NO sincroniza datos.** Las clientas, citas y cobros siguen guardándose en `localStorage` como en V3.1.1. No utilizar todavía para datos reales compartidos entre dispositivos. La siguiente etapa implementará persistencia y sincronización con las siete tablas.
+## Cambios
+- Lectura de clientas, citas, servicios asociados y pagos desde Supabase.
+- Guardado de clientas, citas, servicios, anticipos y liquidaciones.
+- Historial de servicios al finalizar cita.
+- Notificación de errores de sincronización.
+- No se migran los datos de prueba de localStorage.
 
-### Prueba
-1. Subir los archivos sueltos al repositorio GitHub (no el ZIP).
-2. Esperar despliegue de Render; abrir Inspiramy.
-3. Ingresar correo y contraseña del usuario ya autorizado en Supabase Authentication y public.usuarios.
-4. Verificar que se abra el portal, que los formularios sigan funcionando y que el botón Cerrar sesión vuelva al acceso.
-5. Probar una contraseña incorrecta y verificar que no permita entrar.
+## Importante antes de producción
+- **Versión de prueba sin validación real en tu proyecto Supabase**. Hacer prueba de creación, edición, cobro y lectura desde dos dispositivos antes de usar datos reales.
+- La escritura de una cita y sus pagos se realiza mediante varias peticiones REST, no mediante una transacción única. Un error intermedio puede requerir revisión manual.
+- Los anticipos y liquidaciones se representan como montos acumulados por tipo; editar su monto ajusta el registro previo. No usar aún como libro contable/auditoría.
+- No hay actualización en tiempo real: recargar el portal para ver cambios realizados desde otro teléfono.
+- Las políticas RLS deben permitir operaciones para usuarios autorizados.
+- El acceso a internet es indispensable.
 
-El código utiliza exclusivamente la publishable key y nunca una clave secreta. La sesión se guarda en sessionStorage, no en localStorage. Se necesita conexión a internet para iniciar sesión.
+## Publicación
+Subir todos los archivos a la raíz del repositorio GitHub y esperar despliegue Render. Cerrar y reabrir la app PWA para recibir actualización.
