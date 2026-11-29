@@ -1,0 +1,7 @@
+Inspiramy V3.2.3
+- Cuestionario: espera confirmación de guardado en Supabase antes de regresar automáticamente a Inicio.
+- Si falla el guardado, permanece en el cuestionario para reintentar.
+- Detalle de cita: botones WhatsApp y Llamar en fila propia; Editar y Cancelar en filas separadas.
+- Cierre del modal: botón circular sin recuadro azul permanente.
+- Modal de detalle: se oculta el botón Cancelar duplicado del pie.
+- Caché PWA actualizado.

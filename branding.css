@@ -76,3 +76,19 @@ body{background:#fff9fc}
 
 /* V2.7 — Tarjetas de atención rápida */
 .quickCard{margin-bottom:10px}.quickCard .homeNextName{margin:8px 0 3px}.quickBalance{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:10px;padding:10px 12px;border-radius:11px;background:#fff3f8;color:#704257;font-size:13px}.quickBalance strong{font-size:16px;color:#bd176d}.quickActions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}.quickActions .visitArrived,.quickActions .visitFinish{background:#d81b78;color:white;border-radius:11px;padding:11px 14px;font-weight:750;text-decoration:none;min-height:42px}.quickActions .homeWhatsApp{padding:10px 12px;background:#eefaf2;border-radius:11px;min-height:42px;display:inline-flex;align-items:center}.quickDetails{border-top:1px solid #f5e5ed;margin-top:12px;padding-top:10px}.quickDetails summary{cursor:pointer;color:#9c3567;font-size:13px;font-weight:700;list-style-position:inside;padding:4px 0}.quickDetailsBody{font-size:13px;color:#68555f;display:grid;gap:8px;padding:10px 2px 2px;overflow-wrap:anywhere}.quickSecondary{display:flex;flex-wrap:wrap;gap:14px;border-top:1px solid #f6e9ee;padding-top:10px}.agendaQuickCard{margin-top:12px}@media(max-width:420px){.quickActions .visitArrived,.quickActions .visitFinish{flex:1;text-align:center}.quickActions .homeWhatsApp{justify-content:center}}
+
+/* Inspiramy V3.2.3 — Detalle de cita adaptable a móvil */
+#modal.agendaDetailDialog{width:min(94vw,510px)}
+#modal.agendaDetailDialog .modalHead{align-items:center;gap:12px;margin-bottom:12px}
+#modal.agendaDetailDialog .modalHead h2{margin:0;font-size:clamp(23px,5.4vw,29px);line-height:1.2}
+#modal.agendaDetailDialog #closeModal{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#f9eef4;color:#ad236b;outline:0;box-shadow:none;font-size:23px;-webkit-tap-highlight-color:transparent}
+#modal.agendaDetailDialog #closeModal:focus-visible{outline:2px solid #db1780;outline-offset:2px}
+#modal.agendaDetailDialog .modalActions{display:none}
+#modal.agendaDetailDialog .agendaDetailActions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+#modal.agendaDetailDialog .agendaDetailActions>.btn{width:100%;min-height:48px;white-space:normal}
+#modal.agendaDetailDialog .agendaContactActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#modal.agendaDetailDialog .agendaContactActions a{display:flex;align-items:center;justify-content:center;min-width:0;min-height:48px;border-radius:12px;text-decoration:none;font-weight:650;font-size:14px;white-space:nowrap}
+#modal.agendaDetailDialog #agendaCancel{border:1px solid #f2dce6;background:#fff8fb;color:#bb376f}
+#modal.agendaDetailDialog #agendaEdit{background:#df0877;color:white}
+#modal.agendaDetailDialog .agendaDetail{gap:13px}
+@media(max-width:480px){#modal.agendaDetailDialog #modalForm{padding:22px 20px;max-height:84dvh}#modal.agendaDetailDialog .agendaDetail h2{font-size:24px}}
