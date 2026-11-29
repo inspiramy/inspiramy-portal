@@ -1,0 +1,6 @@
+Inspiramy V3.5.4 — Corrección de acceso a agenda sin conexión
+- La renovación de sesión ya no elimina el perfil autorizado ni la agenda local.
+- Al abrir sin internet se restaura la sesión previamente autorizada para consultar la agenda.
+- Cerrar sesión manualmente continúa eliminando la copia local.
+- Se actualiza la versión de caché de la PWA.
+- Sin cambios a funciones push ni al esquema Supabase.

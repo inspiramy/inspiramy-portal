@@ -17,7 +17,7 @@ async function request(path,options={}){
  return body;
 }
 function clearSession(){session=null;userProfile=null;localStorage.removeItem(STORAGE_KEY);sessionStorage.removeItem(STORAGE_KEY);localStorage.removeItem(PROFILE_KEY);window.InspiramyOffline?.clear().catch(()=>{});if(refreshTimer)clearTimeout(refreshTimer);refreshTimer=null;}
-function remember(s){session=s;localStorage.setItem(STORAGE_KEY,JSON.stringify(s));sessionStorage.removeItem(STORAGE_KEY);localStorage.removeItem(PROFILE_KEY);window.InspiramyOffline?.clear().catch(()=>{});if(refreshTimer)clearTimeout(refreshTimer);const delay=Math.max(30000,Math.min(3300000,(s.expires_in||3600)*1000-120000));refreshTimer=setTimeout(()=>refreshSession().catch(()=>{setConnection(false);scheduleRetry();}),delay);}
+function remember(s){const previousId=session?.user?.id;const nextId=s?.user?.id;if(previousId&&nextId&&previousId!==nextId){localStorage.removeItem(PROFILE_KEY);window.InspiramyOffline?.clear().catch(()=>{});}session=s;localStorage.setItem(STORAGE_KEY,JSON.stringify(s));sessionStorage.removeItem(STORAGE_KEY);if(refreshTimer)clearTimeout(refreshTimer);const delay=Math.max(30000,Math.min(3300000,(s.expires_in||3600)*1000-120000));refreshTimer=setTimeout(()=>refreshSession().catch(()=>{setConnection(false);scheduleRetry();}),delay);}
 function scheduleRetry(){if(refreshTimer)clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>{if(session)refreshSession().then(()=>checkConnection()).catch(()=>{setConnection(false);scheduleRetry();});},60000);}
 function setConnection(ok){window.InspiramyAuth={...(window.InspiramyAuth||{}),name:userProfile?.nombre||'',role:userProfile?.rol||'',connected:ok};document.dispatchEvent(new Event('inspiramy-auth-status'));}
 async function checkConnection(){if(!session)return;try{await authorized();lastCheck=Date.now();setConnection(true);}catch(e){setConnection(false);if(/401|JWT|token.*expired/i.test(String(e.message)))await refreshSession().then(()=>authorized()).then(()=>setConnection(true)).catch(()=>{});}}
@@ -36,7 +36,7 @@ window.InspiramyPushSession=()=>session?{access_token:session.access_token,user_
 function launch(){
  root.hidden=true;app.hidden=false;
  if(!document.getElementById('inspiramyMainScript')){
-  const script=document.createElement('script');script.id='inspiramyMainScript';script.src='script.js?v=3.5.3';document.body.appendChild(script);
+  const script=document.createElement('script');script.id='inspiramyMainScript';script.src='script.js?v=3.5.4';document.body.appendChild(script);
  }else if(typeof window.render==='function')window.render();
  let btn=document.getElementById('inspiramyLogout');
  if(!btn){
@@ -49,7 +49,33 @@ function launch(){
 }
 
 async function logout(){const token=session?.access_token;clearSession();if(token)fetch(URL_BASE+'/auth/v1/logout',{method:'POST',headers:{...authHeaders(),Authorization:'Bearer '+token}}).catch(()=>{});location.reload();}
-async function start(){showLogin();try{const old=JSON.parse(localStorage.getItem(STORAGE_KEY)||sessionStorage.getItem(STORAGE_KEY)||'null');if(!old?.refresh_token)return;session=old;remember(old);try{await refreshSession();}catch(e){if(!navigator.onLine){const cached=JSON.parse(localStorage.getItem(PROFILE_KEY)||'null');if(cached?.activo&&cached.id===session.user?.id){userProfile=cached;setConnection(false);launch();return;}setConnection(false);return;}throw e;}await authorized();launch();}catch(e){if(!navigator.onLine){setConnection(false);return;}clearSession();showLogin();}}
+function restoreOffline(){
+ if(!session?.user?.id)return false;
+ try{const cached=JSON.parse(localStorage.getItem(PROFILE_KEY)||'null');
+  if(cached?.activo===true&&cached.id===session.user.id){userProfile=cached;setConnection(false);launch();return true;}
+ }catch(e){}
+ return false;
+}
+async function start(){
+ showLogin();
+ let old=null;
+ try{old=JSON.parse(localStorage.getItem(STORAGE_KEY)||sessionStorage.getItem(STORAGE_KEY)||'null');}catch(e){}
+ if(!old?.refresh_token||!old?.user?.id)return;
+ session=old;
+ // Sin red no se intenta renovar el token: se permite exclusivamente lectura local.
+ if(!navigator.onLine){restoreOffline();return;}
+ try{
+  await refreshSession();
+  await authorized();
+  launch();
+ }catch(e){
+  // Fallas de red no equivalen a cerrar sesión ni revocan el perfil ya autorizado.
+  if(restoreOffline())return;
+  // Solo invalidaciones explícitas de credenciales requieren nuevo acceso.
+  if(/invalid.refresh.token|refresh.token.not.found|invalid.grant|user.not.found|session.not.found/i.test(String(e.message))){clearSession();showLogin('Tu sesión venció. Inicia sesión con internet.');return;}
+  showLogin('No fue posible verificar el acceso. Conéctate a internet para iniciar sesión.');
+ }
+}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session&&Date.now()-lastCheck>45000)checkConnection();});
 window.addEventListener('online',()=>{if(session)checkConnection();});window.addEventListener('offline',()=>setConnection(false));
 start();
