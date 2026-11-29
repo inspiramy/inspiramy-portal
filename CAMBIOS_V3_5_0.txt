@@ -1,0 +1,9 @@
+Inspiramy V3.5.0
+- Inicio: botón Nueva cita arriba, cuarta tarjeta Pendientes de hoy.
+- Próximas citas: solo hoy y seis días adicionales, agrupadas por día; al tocar se abre detalle.
+- Horarios: cuatro columnas también en pantallas estrechas.
+- Formulario: clienta, servicios/precio, anticipo y origen.
+- Guardar cita: espera confirmación de Supabase antes de mostrar éxito; botones Registrar otra cita y Finalizar registro (Inicio).
+- Se eliminó el aviso automático para agregar la cita al Calendario del iPhone.
+- Versionado y caché V3.5.0.
+- No se alteraron Edge Functions, SQL ni las credenciales de Supabase.
