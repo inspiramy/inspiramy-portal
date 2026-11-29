@@ -114,7 +114,16 @@ function welcomeClient(id){
 }
 function closeModalIfOpen(){if($('#modal')?.open)$('#modal').close()}
 
-window.InspiramyCloud.read().then(data=>{clients=data.clients;appointments=data.appointments;window.InspiramyCloud.initialize(data);render();}).catch(e=>{alert('No se pudo cargar la información de Supabase: '+e.message);});
+async function inspiramyRefreshAgenda(){
+ if(!navigator.onLine){const cached=await window.InspiramyOffline.read().catch(()=>null);if(cached){clients=cached.clients;appointments=cached.appointments;window.InspiramyOffline.banner(cached.updatedAt);render()}else{window.InspiramyOffline.banner(null);render()}return}
+ try{const data=await window.InspiramyCloud.read();clients=data.clients;appointments=data.appointments;window.InspiramyCloud.initialize(data);await window.InspiramyOffline.save(data).catch(console.warn);window.InspiramyOffline.online();render()}
+ catch(e){const cached=await window.InspiramyOffline.read().catch(()=>null);if(cached){clients=cached.clients;appointments=cached.appointments;window.InspiramyOffline.banner(cached.updatedAt);render()}else{alert('No se pudo cargar la información de Supabase: '+e.message)}}
+}
+inspiramyRefreshAgenda();
+window.addEventListener('online',()=>setTimeout(inspiramyRefreshAgenda,1200));
+window.addEventListener('offline',()=>inspiramyRefreshAgenda());
+document.addEventListener('inspiramy-cloud-saved',()=>{if(navigator.onLine)window.InspiramyCloud.read().then(data=>window.InspiramyOffline.save(data)).catch(console.warn)});
+
 document.addEventListener('inspiramy-cloud-error',e=>{alert('No se guardó en Supabase: '+e.detail+'\nSe recargarán los datos de la nube.');window.InspiramyCloud.read().then(data=>{clients=data.clients;appointments=data.appointments;window.InspiramyCloud.initialize(data);render()}).catch(console.error)});
 
 document.addEventListener('inspiramy-cloud-saved',()=>toast('✓ Guardado en Supabase'));

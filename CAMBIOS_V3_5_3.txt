@@ -1,0 +1,9 @@
+Inspiramy V3.5.3 - Agenda de consulta sin conexión
+- Copia automática local de los próximos 30 días en IndexedDB, por usuario.
+- Datos guardados: nombre, fecha, hora, servicios y estado; sin teléfonos ni observaciones.
+- Lectura offline con última fecha de sincronización.
+- Acciones de escritura bloqueadas offline; sincronización al recuperar internet.
+- Sesión previamente autorizada permite abrir offline.
+- Copia local eliminada al cerrar sesión.
+- Es indispensable abrir la app con internet una vez tras instalar.
+- Probar en iPhone modo avión y restauración antes de usar con citas reales.
