@@ -1,0 +1,6 @@
+Inspiramy V3.2.5
+- Cerrar sesión trasladado al pie del menú lateral.
+- Menú hamburguesa abre panel lateral en móvil; toque fuera/Escape lo cierran.
+- Trébol de avisos en extremo derecho y logotipo centrado sin superposiciones.
+- Versión de caché actualizada.
+- Se conservan citas, cumpleañeras, Supabase y sesión persistente.

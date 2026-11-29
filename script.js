@@ -68,7 +68,14 @@ function exportCalendarEvent(id){
 }
 function downloadTestBackup(){const data={version:'1.5',exportedAt:new Date().toISOString(),clients,appointments};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Inspiramy_respaldo_pruebas_'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}function editAppointment(id){let a=appointments.find(x=>x.id===id);appointmentModal(a?.clientId,id)}function toast(msg){let el=$('#toast');el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',2600)}$('#closeModal').onclick=closeModal;$('#cancelModal').onclick=closeModal;$('#alertsBtn').onclick=()=>{go('inicio');document.querySelector('.birthdayPanel')?.scrollIntoView({behavior:'smooth',block:'center'});};render();
 
-const mobileMenu=document.querySelector('#mobileMenu');if(mobileMenu){mobileMenu.onclick=()=>{go('mas')}}
+const mobileMenu=document.querySelector('#mobileMenu');
+const sidebar=document.querySelector('.sidebar');
+const menuOverlay=document.getElementById('mobileMenuOverlay');
+function closeMobileMenu(){sidebar?.classList.remove('mobileDrawerOpen');menuOverlay?.classList.remove('visible');mobileMenu?.setAttribute('aria-expanded','false');document.body.classList.remove('drawerOpen');}
+if(mobileMenu){mobileMenu.setAttribute('aria-expanded','false');mobileMenu.setAttribute('aria-controls','sideNav');mobileMenu.onclick=()=>{const opened=sidebar.classList.toggle('mobileDrawerOpen');menuOverlay?.classList.toggle('visible',opened);mobileMenu.setAttribute('aria-expanded',String(opened));document.body.classList.toggle('drawerOpen',opened);};}
+menuOverlay?.addEventListener('click',closeMobileMenu);
+sidebar?.addEventListener('click',e=>{if(e.target.closest('[data-page]'))closeMobileMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileMenu();});
 
 function welcomeClient(id){
  const c=clients.find(x=>x.id===id);if(!c)return;
