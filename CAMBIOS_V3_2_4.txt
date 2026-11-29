@@ -1,0 +1,5 @@
+Inspiramy V3.2.4
+- Cumpleañeras de hoy: compara día y mes registrados, muestra clientas y acceso WhatsApp con mensaje personalizado (no envía automáticamente).
+- Botón de avisos separado del logotipo en móvil y abre sección de cumpleaños.
+- Saludo adaptable a pantallas pequeñas.
+- Caché PWA actualizado.
