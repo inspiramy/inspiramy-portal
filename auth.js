@@ -31,6 +31,7 @@ function showLogin(message=''){
   catch(ex){clearSession();err.textContent=ex.message||'No se pudo iniciar sesión';b.disabled=false;b.textContent='Entrar a Inspiramy';}
  };
 }
+window.InspiramyPushSession=()=>session?{access_token:session.access_token,user_id:session.user?.id}:null;
 function launch(){
  root.hidden=true;app.hidden=false;
  if(!document.getElementById('inspiramyMainScript')){
@@ -43,6 +44,7 @@ function launch(){
   document.querySelector('.sideFoot').prepend(btn);
  }
  btn.onclick=logout;
+ document.dispatchEvent(new Event("inspiramy-app-ready"));
 }
 
 async function logout(){const token=session?.access_token;clearSession();if(token)fetch(URL_BASE+'/auth/v1/logout',{method:'POST',headers:{...authHeaders(),Authorization:'Bearer '+token}}).catch(()=>{});location.reload();}

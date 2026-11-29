@@ -125,3 +125,6 @@ body{background:#fff9fc}
  .sideFoot{margin-top:auto}
 }
 @media(min-width:761px){.mobileMenuOverlay{display:none!important}}
+
+/* V3.3.0: activación push en el menú lateral */
+.inspiramyPushPanel{display:grid;gap:8px;margin:12px 0;padding:12px;border:1px solid #efd4df;border-radius:14px;background:#fff9fc;color:#5b2541;font-size:13px}.inspiramyPushPanel button{background:#df0878;color:white;border:0;border-radius:10px;padding:11px 9px;font-weight:700;cursor:pointer}.inspiramyPushPanel button:disabled{opacity:.6}.inspiramyPushPanel small{font-size:12px;line-height:1.4;color:#715b68}
