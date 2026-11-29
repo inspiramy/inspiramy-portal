@@ -31,3 +31,17 @@
 
 /* V3.1: agenda de consulta */
 .agendaHourList{display:grid;gap:8px;margin-top:14px}.agendaHour{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f1e4e9}.agendaHourTime{font-weight:700;color:#a52566;min-width:48px;padding-top:12px}.agendaHourEntries{flex:1;display:grid;gap:6px;min-width:0}.agendaResult{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;padding:12px 14px;border:1px solid #eadbe2;border-radius:12px;background:#fff;color:#32252b;cursor:pointer;font:inherit}.agendaResult.occupied{background:#fff0f7;border-color:#f3c5dc}.agendaResult small{color:#796973;font-size:12px}.agendaFree{display:block;padding:12px;color:#a89ca3;font-size:13px}.agendaDetail{display:grid;gap:12px}.agendaDetail h2{margin:0}.agendaDetailActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.agendaCancelled{margin-top:16px}.agendaCancelled summary{color:#a52566;font-weight:600;cursor:pointer}#agendaSearchResults:not(:empty){margin-bottom:20px}#agendaSearch{width:100%}
+
+/* Inspiramy V3.5.1: guía visual discreta del formulario de citas */
+.apptProgress{padding:12px 10px 14px;margin:0 0 16px;border:1px solid #f0d9e4;border-radius:14px;background:#fff9fc}
+.apptProgressCaption{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#8c1952;font-size:13px;margin-bottom:12px}
+.apptProgressCaption span{font-size:12px;color:#8d6b7b;white-space:nowrap}
+.apptProgressSteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.apptProgressItem{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;color:#8b7b83}
+.apptProgressItem small{font-size:10px;white-space:nowrap}
+.apptProgressBubble{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#f3edf0;color:#8b7b83;font-size:12px;font-weight:700;border:1px solid #e9d9e0}
+.apptProgressItem.current{color:#c6006a;font-weight:700}
+.apptProgressItem.current .apptProgressBubble{background:#d60073;color:#fff;border-color:#d60073;box-shadow:0 0 0 3px #fce2ef}
+.apptProgressItem.done .apptProgressBubble{background:#e5f7ed;color:#238553;border-color:#b8e3ca}
+#apptDetailsFields .formSectionTitle.active{color:#c6006a;border-left:4px solid #d60073;padding-left:10px;background:linear-gradient(90deg,#fff1f7,transparent);border-radius:3px}
+#apptDetailsFields input:focus,#apptDetailsFields select:focus,#apptDetailsFields textarea:focus{outline:2px solid #d60073;outline-offset:1px;border-color:#d60073}

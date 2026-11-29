@@ -1,0 +1,1 @@
+Inspiramy V3.5.1: indicador de progreso en formulario de citas, resaltado del apartado activo, campos con foco rosa, pasos completados y ayuda visual al detectar errores. No se modificaron las funciones Edge de Supabase ni el motor de notificaciones.
