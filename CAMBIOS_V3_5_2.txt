@@ -1,0 +1,8 @@
+Inspiramy V3.5.2
+- Agenda abre en Hoy desde el menú; al volver de una cita conserva fecha.
+- Agenda muestra primero citas registradas, con Ver todos los horarios.
+- Registro de bienvenida solo en Más.
+- Configuración solo en menú lateral; notificaciones activar/verificar, Mi cuenta y Acerca de.
+- Se retira prueba push de 10 segundos de la interfaz y texto Versión de prueba.
+- Caché y versión actualizados.
+- No se modificaron cloud.js, auth.js ni Edge Functions.

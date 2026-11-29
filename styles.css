@@ -45,3 +45,6 @@
 .apptProgressItem.done .apptProgressBubble{background:#e5f7ed;color:#238553;border-color:#b8e3ca}
 #apptDetailsFields .formSectionTitle.active{color:#c6006a;border-left:4px solid #d60073;padding-left:10px;background:linear-gradient(90deg,#fff1f7,transparent);border-radius:3px}
 #apptDetailsFields input:focus,#apptDetailsFields select:focus,#apptDetailsFields textarea:focus{outline:2px solid #d60073;outline-offset:1px;border-color:#d60073}
+
+/* V3.5.2: agenda resumida y configuración */
+#agendaAllSlots[hidden]{display:none!important}.agendaToggleSlots{margin-top:14px;width:100%}.settingsPanel{margin-bottom:18px}.settingsPanel .inspiramyPushPanel{position:static;margin:12px 0 0;box-shadow:none}.settingsPanel .inspiramyPushPanel button{width:100%}
