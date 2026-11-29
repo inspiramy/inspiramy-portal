@@ -2,7 +2,7 @@
 window.InspiramyCloud=(()=>{
 const BASE='https://ydvvrokecjthnzbsauki.supabase.co/rest/v1/';
 const KEY='sb_publishable_QZwB7ZZxWUecQMF-auAqJA_UWbL0iLX';
-const token=()=>{const s=JSON.parse(sessionStorage.getItem('inspiramy_auth_session')||'null');if(!s?.access_token)throw Error('Inicia sesión nuevamente');return s.access_token};
+const token=()=>{const s=JSON.parse(localStorage.getItem('inspiramy_auth_session')||sessionStorage.getItem('inspiramy_auth_session')||'null');if(!s?.access_token)throw Error('Inicia sesión nuevamente');return s.access_token};
 async function api(table,method='GET',body=null,query='',prefer='return=minimal'){
  const r=await fetch(BASE+table+query,{method,headers:{apikey:KEY,Authorization:'Bearer '+token(),'Content-Type':'application/json',Prefer:prefer},...(body===null?{}:{body:JSON.stringify(body)})});
  if(!r.ok){const j=await r.json().catch(()=>({}));throw Error(j.message||j.details||'Error al guardar '+table)}

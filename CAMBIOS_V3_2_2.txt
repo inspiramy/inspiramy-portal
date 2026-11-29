@@ -1,0 +1,1 @@
+Inspiramy V3.2.2: sesión persistente mediante localStorage, renovación de token Supabase, indicador de conexión, fecha automática, bienvenida personalizada y corrección del texto de sincronización. La sesión puede requerir nuevo acceso si se revoca o se eliminan datos del sitio.
