@@ -104,3 +104,8 @@ En Agenda, tocar un día abre directamente los horarios. Seleccionar un horario 
 - Clienta ya registrada: Llegó marca En atención directamente.
 - Se conserva el flujo de citas V2.9 y el cobro existente.
 - No incluye todavía Supabase, notificaciones ni nuevos módulos de lluvia de ideas.
+
+## Corrección de cobro (V3.1.1)
+- Se restablece la visibilidad del botón de guardar al abrir cualquier formulario, para evitar que el asistente de nueva cita lo deje oculto.
+- En Finalizar y cobrar el botón indica «✓ Guardar y finalizar».
+- Caché PWA actualizado.
