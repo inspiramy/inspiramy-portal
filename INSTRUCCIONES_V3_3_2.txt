@@ -1,0 +1,7 @@
+Inspiramy V3.3.2 - Prueba push con espera de 10 segundos
+
+1. Subir archivos web a GitHub (no la carpeta supabase).
+2. En Supabase Edge Functions > enviar-notificaciones > Code, pegar el contenido de supabase/functions/enviar-notificaciones/index.ts y Deploy updates.
+3. En el iPhone, abrir Inspiramy desde pantalla de inicio y pulsar Prueba con 10 segundos. Bloquear inmediatamente.
+4. La función utiliza EdgeRuntime.waitUntil para mantener la tarea de envío en el servidor después de responder al teléfono.
+5. Si no llega, revisar los Logs de la Edge Function.
