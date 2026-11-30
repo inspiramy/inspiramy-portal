@@ -1,0 +1,12 @@
+Inspiramy V3.6.4 - revisión parcial de estabilidad
+- Inicio: cuatro tarjetas clicables y pantallas filtradas del día; Citas de hoy incluye finalizadas y canceladas.
+- Expediente: WhatsApp, teléfono, próximas citas, total cobrado en citas finalizadas, encuesta e intereses editables, nueva cita precargada.
+- Citas finalizadas: no ofrece edición ni segundo cobro desde detalle.
+- Finalización: bloqueo de doble envío y comprobación de conexión.
+- Caché PWA y versión actualizadas.
+
+PENDIENTE DE VALIDACIÓN:
+- Probar en iPhone y con Supabase real el ciclo Atender > Guardar y finalizar > historial.
+- Persistencia de pagos no es atómica: cloud.js guarda cita, servicios y pagos en varias llamadas REST. Para garantizar transacción y prevenir duplicados en concurrencia se requiere una función RPC transaccional en Supabase, tras revisar esquema, restricciones y políticas.
+- No se cambió esquema ni funciones de notificaciones.
+- No se ha probado visualmente en Safari/iPhone.
