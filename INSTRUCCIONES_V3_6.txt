@@ -1,0 +1,19 @@
+INSPIRAMY V3.6 — MI CALENDARIO
+
+1. Antes de subir el ZIP a Render, ejecutar CONFIGURAR_CALENDARIO_V3_6.sql en Supabase SQL Editor.
+2. Confirmar que las tablas actividades y actividades_realizadas existen y tienen políticas RLS.
+3. Subir los archivos del ZIP a GitHub y esperar despliegue en Render.
+4. Abrir Inspiramy en iPhone con internet, entrar a Mi calendario y crear actividad de prueba.
+5. Para activar los recordatorios, desplegar de nuevo la Edge Function
+   supabase/functions/resumen-y-recordatorios/index.ts incluida en este ZIP.
+   Se reutilizan cron y secretos existentes; no crear otro cron.
+6. Comprobar en el iPhone los avisos de las 9:00 del día anterior y 8:00 del día indicado,
+   hora America/Tijuana. El cron debe seguir ejecutándose cada minuto.
+7. Para verificar el modo sin internet: abrir Mi calendario conectado, cerrar la app,
+   activar modo avión, abrirla de nuevo y consultar actividades guardadas.
+
+Los cambios NO modifican las tablas citas, clientas, pagos, servicios, usuarios,
+ni las suscripciones push existentes.
+
+NOTA: el nuevo calendario permite consultar y marcar realizadas actividades recurrentes.
+No elimina ni reprograma citas de clientas.

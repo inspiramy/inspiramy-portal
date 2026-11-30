@@ -45,6 +45,30 @@ Deno.serve(async req=>{
    const reminder=`${String((h+23)%24).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
    if(reminder===time && h>=1) await notify(`recordatorio:${cita.id}:${date}:${hour}`,'⏰ Cita en una hora',`${names.get(cita.clienta_id)||'Clienta'} · ${hour}`);
   }
+  // Inspiramy V3.6: avisos para actividades personales y pagos.
+  // Se calcula la ocurrencia de cada repetición sin crear registros duplicados.
+  if(time==='09:00'||time==='08:00'){
+   const {data:activities,error:ae}=await db.from('actividades').select('id,titulo,categoria,fecha,repeticion');if(ae)throw ae;
+   const {data:completed,error:de}=await db.from('actividades_realizadas').select('actividad_id,fecha');if(de)throw de;
+   const doneSet=new Set((completed||[]).map(x=>`${x.actividad_id}:${x.fecha}`));
+   const fmt=(d:Date)=>`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;
+   const target=new Date(date+'T12:00:00Z');if(time==='09:00')target.setUTCDate(target.getUTCDate()+1);
+   const due=fmt(target);
+   const occurs=(a:{fecha:string,repeticion:string},day:string)=>{
+    if(day<a.fecha)return false;if(day===a.fecha)return true;if(a.repeticion==='ninguna')return false;
+    const start=new Date(a.fecha+'T12:00:00Z'),end=new Date(day+'T12:00:00Z');
+    const days=Math.round((end.getTime()-start.getTime())/86400000);
+    if(a.repeticion==='semanal')return days%7===0;
+    const originalDay=start.getUTCDate();
+    if(a.repeticion==='mensual')return end.getUTCDate()===Math.min(originalDay,new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth()+1,0)).getUTCDate());
+    if(a.repeticion==='anual')return end.getUTCMonth()===start.getUTCMonth()&&end.getUTCDate()===Math.min(originalDay,new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth()+1,0)).getUTCDate());
+    return false;
+   };
+   for(const a of activities||[]){if(!occurs(a,due)||doneSet.has(`${a.id}:${due}`))continue;
+    const title=time==='09:00'?'🔔 Actividad de mañana':'📅 Actividad de hoy';
+    await notify(`actividad:${a.id}:${due}:${time}`,title,`${a.titulo} · ${due}`);
+   }
+  }
   return Response.json({ok:true,date,time,avisosEnviados:sent});
  }catch(e){console.error('Error cron Inspiramy',e);return Response.json({error:'Error en tarea programada'},{status:500});}
 });

@@ -36,7 +36,7 @@ window.InspiramyPushSession=()=>session?{access_token:session.access_token,user_
 function launch(){
  root.hidden=true;app.hidden=false;
  if(!document.getElementById('inspiramyMainScript')){
-  const script=document.createElement('script');script.id='inspiramyMainScript';script.src='script.js?v=3.5.4';document.body.appendChild(script);
+  const script=document.createElement('script');script.id='inspiramyMainScript';script.src='script.js?v=3.6.0';document.body.appendChild(script);
  }else if(typeof window.render==='function')window.render();
  let btn=document.getElementById('inspiramyLogout');
  if(!btn){
@@ -48,7 +48,7 @@ function launch(){
  document.dispatchEvent(new Event("inspiramy-app-ready"));
 }
 
-async function logout(){const token=session?.access_token;clearSession();if(token)fetch(URL_BASE+'/auth/v1/logout',{method:'POST',headers:{...authHeaders(),Authorization:'Bearer '+token}}).catch(()=>{});location.reload();}
+async function logout(){const token=session?.access_token;try{localStorage.removeItem(`inspiramy-actividades-v1-${session?.user?.id}`)}catch{};clearSession();if(token)fetch(URL_BASE+'/auth/v1/logout',{method:'POST',headers:{...authHeaders(),Authorization:'Bearer '+token}}).catch(()=>{});location.reload();}
 function restoreOffline(){
  if(!session?.user?.id)return false;
  try{const cached=JSON.parse(localStorage.getItem(PROFILE_KEY)||'null');
