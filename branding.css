@@ -144,3 +144,31 @@ body{background:#fff9fc}
 .clientSummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.clientSummary>div{background:#fff5f9;padding:10px 5px;text-align:center;border-radius:10px;display:flex;flex-direction:column;gap:5px}.clientSummary strong{font-size:1.12rem}.clientSummary small{font-size:.7rem;color:#766574}
 .clientInterest{display:inline-block;background:#fce6f0;color:#9e235b;border-radius:20px;padding:6px 10px;margin:3px;font-size:.83rem}
 .interestOption{display:block;padding:10px;border-bottom:1px solid #f3e3eb}
+
+/* Inspiramy V3.6.4: tarjetas de clientas */
+.clientsV364{max-width:900px}
+.clientOverview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 20px}
+.clientMetric{border:1px solid #f2dfeb;border-radius:17px;background:linear-gradient(135deg,#fff,#fff3f9);padding:17px 10px;text-align:center;box-shadow:0 5px 18px #70163d0a}
+.clientMetric strong{display:block;color:#7d1645;font-size:27px;line-height:1.15;font-weight:750}
+.clientMetric span{display:block;margin-top:5px;color:#8e7883;font-size:12px}
+.clientListPanel{background:#fff;border:1px solid #f2dfeb;border-radius:20px;padding:20px;box-shadow:0 8px 28px #70163d0a}
+.clientSearchLabel{display:block;color:#6d5260;font-size:12px;font-weight:650;margin:0 0 5px}
+.clientListPanel .search{margin:5px 0 13px}
+.clientFilters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 17px}
+.clientFilter{border:1px solid #f0dce5;border-radius:999px;padding:9px 13px;background:#fff;color:#806572;font-size:12px;font-weight:650}
+.clientFilter.active{background:#a91662;border-color:#a91662;color:#fff}
+.clientCardList{display:grid;gap:10px}
+.clientCard{display:block;width:100%;text-align:left;background:#fff;border:1px solid #f1e0e8;border-radius:17px;padding:15px;color:#38212d;box-shadow:0 3px 10px #70163d08;transition:background .15s,border-color .15s}
+.clientCard:hover,.clientCard:focus-visible{background:#fff8fb;border-color:#d99ab8}
+.clientCardTop{display:flex;align-items:center;gap:12px;min-width:0}
+.clientInitials{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:#fce5f0;color:#a51662;font-weight:750;font-size:15px}
+.clientCardIdentity{display:flex;flex:1;flex-direction:column;min-width:0;gap:4px}
+.clientCardIdentity strong{font-size:15px;white-space:normal;overflow-wrap:anywhere}
+.clientCardIdentity small{color:#9b8891;font-size:11px}
+.clientCardArrow{font-size:29px;line-height:1;color:#bf9d5b}
+.clientCardBottom{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:12px;padding-top:11px;border-top:1px solid #f7edf1}
+.clientCardService{font-size:11px;color:#8b7580;min-width:0;overflow-wrap:anywhere}
+.clientCardState{font-size:11px;font-weight:650;white-space:nowrap}
+.clientCardState.complete{color:#278453}
+.clientCardState.incomplete{color:#a17c33}
+@media(max-width:760px){.clientListPanel{padding:14px}.clientOverview{gap:8px}.clientMetric{padding:13px 5px}.clientMetric strong{font-size:23px}.clientMetric span{font-size:10px}.clientCard{padding:13px}.clientCardBottom{align-items:flex-start}.clientCardService{max-width:64%}}
