@@ -18,7 +18,22 @@ async function api(table,method='GET',data=null,q=''){
 }
 function store(){try{if(user())localStorage.setItem(cacheKey(),JSON.stringify({records,done,updatedAt}))}catch(e){console.warn('Caché actividades',e)}}
 function restore(){try{const x=JSON.parse(localStorage.getItem(cacheKey())||'null');if(x){records=x.records||[];done=x.done||[];updatedAt=x.updatedAt;loaded=true}}catch{}}
-async function refresh(){if(!user())return;if(!navigator.onLine){restore();if(window.page==='calendario')window.render();return}try{const [a,b]=await Promise.all([api('actividades','GET',null,'?select=*&order=fecha.asc'),api('actividades_realizadas','GET',null,'?select=*')]);records=a;done=b;loaded=true;updatedAt=new Date().toISOString();store();if(document.querySelector('[data-activity-root]')){const root=document.querySelector('[data-activity-root]');root.outerHTML=page();bind()}const h=document.querySelector('#activityHome');if(h)h.outerHTML=home()}catch(e){restore();console.warn('Actividades: verifica SQL de V3.6',e);if(document.querySelector('[data-activity-root]')){document.querySelector('[data-activity-root]').outerHTML=page();bind()}}}
+async function refresh(){
+ if(!user())return;
+ if(!navigator.onLine){restore();if(window.page==='calendario')window.render();return}
+ try{
+  // Las actividades deben mostrarse incluso si falla la consulta del historial de realizadas.
+  const a=await api('actividades','GET',null,'?select=*&order=fecha.asc');
+  let b=[];
+  try{b=await api('actividades_realizadas','GET',null,'?select=*')}
+  catch(e){console.warn('No se pudo cargar el historial de actividades realizadas:',e.message);b=done||[]}
+  records=a;done=b;loaded=true;updatedAt=new Date().toISOString();store();
+  if(document.querySelector('[data-activity-root]')){const root=document.querySelector('[data-activity-root]');root.outerHTML=page();bind()}
+  const h=document.querySelector('#activityHome');if(h)h.outerHTML=home();
+ }catch(e){restore();console.error('No se pudieron consultar las actividades:',e);
+  if(document.querySelector('[data-activity-root]')){document.querySelector('[data-activity-root]').outerHTML=page();bind()}
+ }
+}
 function occurrences(start,end){const result=[];for(const a of records){let date=a.fecha;for(let n=0;n<400&&date<=end;n++){
  if(date>=start)result.push({...a,occurrence:date,completed:done.some(x=>x.actividad_id===a.id&&x.fecha===date)});
  if(a.repeticion==='ninguna')break;

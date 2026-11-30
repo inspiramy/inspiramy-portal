@@ -19,3 +19,6 @@ Se parte de la V3.2 Etapa 1. Se conserva el diseño, login y funciones existente
 
 ## Publicación
 Subir todos los archivos a la raíz del repositorio GitHub y esperar despliegue Render. Cerrar y reabrir la app PWA para recibir actualización.
+
+
+V3.6.1: Corrección de lectura del calendario: un error en actividades_realizadas ya no oculta actividades. Ejecutar REVISION_PERMISOS_ACTIVIDADES.sql en Supabase si hay error de permisos.
